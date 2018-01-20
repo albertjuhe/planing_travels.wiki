@@ -3,6 +3,7 @@
 This application will be multilanguage, for ths reason we need to deal with locales. 
 We want to store the locale in the session and use it on subsequent requests.
 Sticky locale (https://symfony.com/doc/current/session/locale_sticky_session.html])
+We want to trigger the event as a first thing in the application.
 
 ## Creating a EventSubscriber
 
@@ -11,7 +12,7 @@ Firts of all we create a folder (if not exists) in our project.
 ```
 travel\src\EventSubscriber
 ```
-and we create the vent subscriber class that we call LocaleSubscriber (the same as the documentation).
+and we create the event subscriber class that we call LocaleSubscriber (the same as the documentation).
 After creating it we add the class to the services:
 ```
 # config/services.yaml
