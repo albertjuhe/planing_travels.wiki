@@ -39,7 +39,7 @@ Forms
 
 > php composer.phar require form
 
-## Assets
+Assets
 > php composer.phar require symfony/asset
 
 ## Create database connection
