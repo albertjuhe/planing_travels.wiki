@@ -1,7 +1,8 @@
 ## locale
 
 This application will be multilanguage, for ths reason we need to deal with locales. 
-We want to store the locale in the session and use it on subsequent requests [https://symfony.com/doc/current/session/locale_sticky_session.html].
+We want to store the locale in the session and use it on subsequent requests.
+Sticky locale [https://symfony.com/doc/current/session/locale_sticky_session.html].
 
 ## Creating a EventSubscriber
 
