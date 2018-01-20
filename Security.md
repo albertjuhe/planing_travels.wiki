@@ -45,14 +45,14 @@ Adding the main admin file to the routing:
 ```php
 administration:
   path: /admin
-  defaults: {_controller: AppBundle:Admin:index}
+  defaults: {_controller: App:Admin:index}
 ```
 
 Creating the admin main page controller:
 
 ```php
 <?php
-namespace AppBundle\Controller;
+namespace App\Controller;
 
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
 use Symfony\Bundle\FrameworkBundle\Controller\Controller;
@@ -205,11 +205,11 @@ Usually, you'll also want your users to be able to log out. The firewall can han
    provider: db_users
    form_login:
       login_path: private_login
-      check_path: /login_check
-      default_target_path: /private
+      check_path: private_login
+      default_target_path: main_private
    logout:
-      path: /logout
-      target: /
+      path: logout
+      target: homepage
 ```
 
 Next, you'll need to create a route for this previous URL logout (but not a controller)
