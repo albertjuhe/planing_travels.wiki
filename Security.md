@@ -1,5 +1,7 @@
 # Validation with Symfony 4
 
+We will try to follow the best practices in symfony 4.
+
 Kind of validation that we would like to implement:
 1. Private area /private
 1. Backoffice area /admin
@@ -9,7 +11,7 @@ Kind of validation that we would like to implement:
 Firts of all, we decide aginst which we will validate:
 https://symfony.com/doc/current/security.html#security-user-providers
 
-Initially, after install syfmfony, security.yml contains:
+Initially, after install syfmfony, security.yaml, in symfony 4 this file is in config/packages, after installing the security package, it contains:
 
 ```php
 # config/package/security.yaml
@@ -64,7 +66,7 @@ class AdminController extends Controller
   }
 }
 ```
-Now its time to configure Security.yml for this type of authentication:
+Now its time to configure Security.yaml for this type of authentication:
 
 http activation:
 
