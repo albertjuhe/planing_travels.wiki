@@ -32,7 +32,8 @@ public static function getSubscribedEvents()
     }
 ```
 Each time that the event  KernelEvents::REQUEST ocurs the function onKernelRequest is executed.
-Symfony have several Events defined:
+
+Symfony have several KernelEvents defined:
 1.  REQUEST = 'kernel.request'
     The REQUEST event occurs at the very beginning of request dispatching.
 1.  EXCEPTION = 'kernel.exception'
