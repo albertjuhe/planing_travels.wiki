@@ -1,0 +1,49 @@
+## locale
+
+This application will be multilanguage, for ths reason we need to deal with locales. 
+We want to store the locale in the session and use it on subsequent requests [https://symfony.com/doc/current/session/locale_sticky_session.html].
+
+## Creating a EventSubscriber
+
+Firts of all we create a folder (if not exists) in our project.
+
+```
+travel\src\EventSubscriber
+```
+and we create the vent subscriber class that we call LocaleSubscriber (the same as the documentation).
+After creating it we add the class to the services:
+```
+# config/services.yaml
+services:
+     App\EventSubscriber\LocaleSubscriber:
+        arguments: ['%kernel.default_locale%']   
+```
+
+When we create a subscriber we can subscribe to a diferent events, in the example we have:
+
+```php
+public static function getSubscribedEvents()
+    {
+        return array(
+            KernelEvents::REQUEST => array(array('onKernelRequest', 15)),
+        );
+    }
+```
+Each time that the event  KernelEvents::REQUEST ocurs the function onKernelRequest is executed.
+Symfony have several Events defined:
+1.  REQUEST = 'kernel.request'
+    The REQUEST event occurs at the very beginning of request dispatching.
+1.  EXCEPTION = 'kernel.exception'
+    The EXCEPTION event occurs when an uncaught exception appears.
+1.  VIEW = 'kernel.view'
+    The VIEW event occurs when the return value of a controller is not a Response instance.
+1.  CONTROLLER = 'kernel.controller'
+    The CONTROLLER event occurs once a controller was found for handling a request.
+1.  CONTROLLER_ARGUMENTS = 'kernel.controller_arguments';
+    The CONTROLLER_ARGUMENTS event occurs once controller arguments have been resolved.
+1.  RESPONSE = 'kernel.response'
+    The RESPONSE event occurs once a response was created for replying to a request.
+1.  TERMINATE = 'kernel.terminate'
+    The TERMINATE event occurs once a response was sent.
+1.  FINISH_REQUEST = 'kernel.finish_request';The FINISH_REQUEST event occurs when a response was generated for a request.
+     
