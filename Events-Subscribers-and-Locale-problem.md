@@ -21,7 +21,7 @@ services:
         arguments: ['%kernel.default_locale%']   
 ```
 
-When we create a subscriber we can subscribe to a diferent events, in the example we have:
+When we create a subscriber, in this case LocaleSubscriber, it can be subscribed to a diferent events, in the example we have:
 
 ```php
 public static function getSubscribedEvents()
