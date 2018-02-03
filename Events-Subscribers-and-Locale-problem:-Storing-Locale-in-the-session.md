@@ -1,4 +1,10 @@
-## locale
+## Problem: Store the locale in the session
+
+1) See if the locale is in the routing, if it is we store in the session
+1) If no in the routing we store the default locale
+1) After login we evaluate the user locale and redirect, if is necessary to a new locale
+
+## Locale
 
 This application will be multilanguage, for ths reason we need to deal with locales. 
 We want to store the locale in the session and use it on subsequent requests.
