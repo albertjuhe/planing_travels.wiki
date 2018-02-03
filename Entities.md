@@ -1,5 +1,11 @@
 # Entities
 
+Update entities after creation:
+
+```
+php bin/console doctrine:schema:update --force
+```
+
 ## Entity Slugable
 
 Travel entity will be sluggable, for this reason you need to install Gedmo doctrine extension and add in your entity the bundle:
