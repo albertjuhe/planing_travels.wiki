@@ -42,6 +42,12 @@ Forms
 Assets
 > php composer.phar require symfony/asset
 
+Apache
+> php composer.phar require apache-pack
+
+Serializable
+>php composer.phar require jms/serializer-bundle
+
 ## Create database connection
 
 Edit .env
