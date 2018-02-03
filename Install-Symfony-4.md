@@ -48,6 +48,10 @@ Apache
 Serializable
 >php composer.phar require jms/serializer-bundle
 
+Slug and other utilities
+>php composer.phar require gedmo/doctrine-extensions
+
+
 ## Create database connection
 
 Edit .env
