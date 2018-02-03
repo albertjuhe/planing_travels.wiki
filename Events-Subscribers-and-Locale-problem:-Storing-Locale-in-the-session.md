@@ -57,6 +57,12 @@ Symfony have several KernelEvents defined:
     The TERMINATE event occurs once a response was sent.
 1.  FINISH_REQUEST = 'kernel.finish_request';The FINISH_REQUEST event occurs when a response was generated for a request.
   
-## 2. Store locale after Login
+## 2. Store locale after Login and redirect to your locale
 
-### Create a 
+We have to interact versus the SecurityEvents::INTERACTIVE_LOGIN
+The INTERACTIVE_LOGIN event occurs after a user has actively logged into your website. It is important to distinguish this action from  non-interactive authentication methods, such as:
+        - authentication based on your session.
+        - authentication using a HTTP basic or HTTP digest header.
+
+We have too SecurityEvents::INTERACTIVE_LOGIN
+The SWITCH_USER event occurs before switch to another user and before exit from an already switched user.
