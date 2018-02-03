@@ -57,3 +57,8 @@ https://symfony.com/doc/current/doctrine.html
 Create database
 
 > php bin/console doctrine:database:create
+
+## Profiler
+
+> php composer.phar require profiler
+
