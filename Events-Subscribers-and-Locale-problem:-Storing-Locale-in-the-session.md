@@ -1,10 +1,11 @@
 ## Problem: Store the locale in the session
 
-1) See if the locale is in the routing, if it is we store in the session
+1) Store the locale. 
+   See if the locale is in the routing, if it is we store in the session
    If no in the routing we store the default locale
 1) After login we evaluate the user locale and redirect, if is necessary to a new locale
 
-## 1. Locale
+## 1. Store the Locale
 
 This application will be multilanguage, for ths reason we need to deal with locales. 
 We want to store the locale in the session and use it on subsequent requests.
@@ -55,4 +56,7 @@ Symfony have several KernelEvents defined:
 1.  TERMINATE = 'kernel.terminate'
     The TERMINATE event occurs once a response was sent.
 1.  FINISH_REQUEST = 'kernel.finish_request';The FINISH_REQUEST event occurs when a response was generated for a request.
-     
+  
+## 2. Store locale after Login
+
+### Create a 
