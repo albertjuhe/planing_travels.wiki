@@ -66,3 +66,43 @@ The INTERACTIVE_LOGIN event occurs after a user has actively logged into your we
 
 We have too SecurityEvents::INTERACTIVE_LOGIN
 The SWITCH_USER event occurs before switch to another user and before exit from an already switched user.
+
+We will create a subscriber for the INTERACTIVE_LOGIN, after login we will get the locale and set it in the session, this will be done from the  onInteractiveLogin function.
+
+```php
+<?php
+namespace App\EventSubscriber;
+
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
+use Symfony\Component\Security\Http\Event\InteractiveLoginEvent;
+use Symfony\Component\Security\Http\SecurityEvents;
+
+class UserLocaleSubscriber implements EventSubscriberInterface
+{
+    private $session;
+
+    public function __construct(SessionInterface $session)
+    {
+        $this->session = $session;
+    }
+
+    public function onInteractiveLogin(InteractiveLoginEvent $event)
+    {
+        $user = $event->getAuthenticationToken()->getUser();
+        $request = $event->getRequest();
+
+        if (null !== $user->getLocale()) {
+            $this->session->set('_locale', $user->getLocale());
+            $request->attributes->set('_locale',$user->getLocale());
+        }
+    }
+
+    public static function getSubscribedEvents()
+    {
+        return array(
+            SecurityEvents::INTERACTIVE_LOGIN => array(array('onInteractiveLogin', 15)),
+        );
+    }
+}
+```
