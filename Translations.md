@@ -1,0 +1,4 @@
+## Install
+```
+composer require translator
+```
